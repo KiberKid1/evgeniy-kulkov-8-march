@@ -1,0 +1,124 @@
+/* Основные настройки страницы */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%); /* Светлый фон */
+    background-color: #ffe6e9; /* Розовый оттенок, если градиент не прогрузится */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    margin: 0;
+    color: #4a4a4a;
+    overflow-x: hidden; /* Чтобы конфетти не создавало горизонтальную прокрутку */
+}
+
+/* Заголовок */
+h1 {
+    color: #d63384; /* Малиновый цвет */
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 30px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Контейнер для ввода данных (опционально, для красоты) */
+input, select, button {
+    display: block;
+    margin: 10px auto;
+    padding: 12px 20px;
+    font-size: 16px;
+    border-radius: 25px;
+    border: 2px solid #ffb7c5;
+    outline: none;
+    transition: all 0.3s ease;
+    width: 250px;
+    text-align: center;
+}
+
+/* Поле ввода имени */
+input[type="text"] {
+    background-color: #fff;
+}
+
+input[type="text"]:focus {
+    border-color: #d63384;
+    box-shadow: 0 0 8px rgba(214, 51, 132, 0.3);
+}
+
+/* Выпадающий список */
+select {
+    background-color: #fff;
+    cursor: pointer;
+}
+
+/* Кнопка */
+button {
+    background: linear-gradient(45deg, #ff9a9e 0%, #fad0c4 99%, #fad0c4 100%);
+    color: white;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(255, 154, 158, 0.4);
+    margin-top: 20px;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 154, 158, 0.6);
+}
+
+button:active {
+    transform: translateY(1px);
+}
+
+/* Блок с результатом */
+#output {
+    margin-top: 30px;
+    font-size: 1.5rem;
+    color: #d63384;
+    text-align: center;
+    min-height: 50px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    max-width: 90%;
+    animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Анимация появления текста */
+@keyframes popIn {
+    from { opacity: 0; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* Стили для конфетти (используются в JS) */
+.confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background-color: #f00;
+    top: -10px;
+    z-index: 9999;
+    pointer-events: none; /* Чтобы нельзя было кликнуть на конфетти */
+    animation-name: fall;
+    animation-timing-function: linear;
+    animation-fill-mode: forwards;
+}
+
+/* Разные цвета для конфетти через псевдо-классы или просто рандом в CSS сложно, 
+   поэтому зададим базовую анимацию падения */
+@keyframes fall {
+    to {
+        transform: translateY(100vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* Добавим немного случайности цветам через nth-child, чтобы было красиво без лишнего JS */
+.confetti:nth-child(odd) { background-color: #ff6b6b; }
+.confetti:nth-child(even) { background-color: #ffd93d; }
+.confetti:nth-child(3n) { background-color: #6bcb77; }
+.confetti:nth-child(4n) { background-color: #4d96ff; }
+.confetti:nth-child(5n) { background-color: #ff9a9e; }
